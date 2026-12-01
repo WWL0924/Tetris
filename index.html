@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8">
@@ -9,8 +9,41 @@
 
 <body>
   <div class="wrap">
-    <div class="area"></div>
-    <div class="death"></div>
+    <header class="machine-header">
+      <span class="model-name">COOL BABY</span>
+      <span class="power-light"><i></i> ON</span>
+    </header>
+    <div class="screen-frame">
+      <div class="area" role="img" aria-label="俄罗斯方块游戏棋盘"></div>
+      <aside class="screen-info" aria-label="游戏状态">
+        <span class="lcd-label">MATRIX</span>
+        <strong>25<span>×</span>50</strong>
+        <span class="lcd-label">MODE</span>
+        <span>CLASSIC</span>
+        <img class="pixel-mark" src="pixel-blocks.svg" alt="" width="40" height="56">
+        <div class="death" aria-live="polite"></div>
+      </aside>
+    </div>
+    <div class="cabinet-bottom">
+      <span class="brand">BRICK GAME <i>&#9679;</i> 01</span>
+      <div class="control-row">
+        <div class="move-keys" role="group" aria-label="方向控制">
+          <button class="key key-move" type="button" data-game-key="ArrowLeft" aria-label="左移" title="左移 · ←">&#9664;</button>
+          <button class="key key-move" type="button" data-game-key="ArrowRight" aria-label="右移" title="右移 · →">&#9654;</button>
+        </div>
+        <div class="rotation-disc" role="group" aria-label="四向旋转圆盘">
+          <button class="key key-up" type="button" data-game-key="w" aria-label="向上旋转" title="向上旋转 · W">&#9650;</button>
+          <button class="key key-left" type="button" data-game-key="a" aria-label="向左旋转" title="向左旋转 · A">&#9664;</button>
+          <span class="key-center" aria-hidden="true"></span>
+          <button class="key key-right" type="button" data-game-key="d" aria-label="向右旋转" title="向右旋转 · D">&#9654;</button>
+          <button class="key key-down" type="button" data-game-key="s" aria-label="向下旋转" title="向下旋转 · S">&#9660;</button>
+        </div>
+      </div>
+      <footer class="machine-footer">
+        <span class="edition">POCKET<br>ARCADE</span>
+        <span class="speaker" aria-hidden="true"></span>
+      </footer>
+    </div>
   </div>
   <style>
     * {
@@ -160,6 +193,244 @@
       font-size: 28px;
       letter-spacing: 2px;
     }
+
+    :root {
+      color-scheme: light;
+      --cell: 8px;
+      --shell: #f4d34b;
+      --shell-light: #fff296;
+      --shell-shadow: #ba922e;
+      --ink: #293f39;
+      --screen: #b3ce8f;
+      --lcd-ink: #315440;
+    }
+
+    * { box-sizing: border-box; letter-spacing: 0; }
+
+    body {
+      min-height: 100svh;
+      padding: 32px 20px 48px;
+      background-color: #b8dfdc;
+      background-image: linear-gradient(#96c9c540 1px, transparent 1px),
+        linear-gradient(90deg, #96c9c540 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: "Courier New", "Microsoft YaHei", monospace;
+    }
+
+    .wrap {
+      position: relative;
+      isolation: isolate;
+      width: 344px;
+      max-width: 100%;
+      padding: 18px 20px 22px;
+      gap: 16px;
+      border: 0;
+      border-radius: 0;
+      background: var(--shell);
+      box-shadow: 4px 0 var(--ink), -4px 0 var(--ink), 0 -4px var(--ink),
+        0 8px var(--shell-shadow), 4px 8px var(--ink), -4px 8px var(--ink),
+        0 12px var(--ink), 12px 20px #75aaa7;
+      animation: cabinet-in .35s steps(6, end) both;
+    }
+
+    .wrap::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      z-index: -1;
+      border: 2px solid var(--shell-light);
+      border-right-color: #d0ac36;
+      border-bottom-color: #d0ac36;
+      pointer-events: none;
+    }
+
+    .machine-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 22px;
+    }
+
+    .model-name { font-size: 17px; font-weight: 900; text-shadow: 1px 1px var(--shell-light); }
+    .power-light { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; }
+    .power-light i { width: 6px; height: 6px; background: #d15567; box-shadow: 2px 2px var(--shell-shadow); }
+
+    .screen-frame {
+      position: relative;
+      display: grid;
+      grid-template-columns: calc(var(--cell) * 25 + 2px) minmax(0, 1fr);
+      gap: 10px;
+      width: 100%;
+      padding: 10px;
+      border: 6px solid var(--ink);
+      background: var(--screen);
+      box-shadow: 0 -3px var(--shell-shadow), 0 3px var(--shell-light), inset 3px 3px #829d6b;
+    }
+
+    .area {
+      display: grid;
+      grid-template-columns: repeat(25, var(--cell));
+      grid-template-rows: repeat(50, var(--cell));
+      box-sizing: content-box;
+      width: calc(var(--cell) * 25);
+      height: calc(var(--cell) * 50);
+      border: 1px solid #719269;
+      border-radius: 0;
+      background: #b9d597;
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .block, .block-empty {
+      width: var(--cell);
+      height: var(--cell);
+      border: 1px solid #a4c287;
+      background-color: #b5cf92;
+      background-image: none;
+    }
+
+    .block {
+      border-color: var(--screen);
+      background-color: var(--lcd-ink);
+      box-shadow: inset 1px 1px #63865b, inset -1px -1px #254934;
+    }
+
+    .screen-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      padding-top: 8px;
+      gap: 7px;
+      color: var(--lcd-ink);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .lcd-label { margin-top: 12px; font-size: 8px; opacity: .85; }
+    .screen-info strong { font-size: 19px; line-height: 1.2; }
+    .screen-info strong span { display: block; font-size: 12px; text-align: center; }
+    .pixel-mark { display: block; margin-top: 12px; max-width: 100%; image-rendering: pixelated; }
+    .death {
+      width: 100%;
+      height: auto;
+      min-height: 54px;
+      margin-top: auto;
+      padding: 3px 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: var(--lcd-ink);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .cabinet-bottom { width: 100%; }
+    .brand {
+      display: block;
+      margin: 0 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--shell-shadow);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .brand i { padding: 0 5px; color: #be4a64; font-style: normal; }
+    .control-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .move-keys { display: flex; gap: 10px; }
+    .key-move { width: 48px; height: 48px; }
+
+    .key {
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #49635a;
+      box-shadow: inset 3px 3px #70877a, inset -3px -3px #293f39;
+      color: #d8e5b9;
+      font: 900 17px/1 "Courier New", monospace;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      transition: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .key:hover { background-color: #57766a; }
+    .key:focus-visible { outline: 3px solid #fffbea; outline-offset: -5px; }
+    .key.is-pressed, .key:active {
+      transform: translateY(3px);
+      background-color: #344c43;
+      box-shadow: inset 3px 3px #22372f;
+    }
+    .rotation-disc {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      flex: 0 0 132px;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: #d56b80;
+      box-shadow: inset 3px 3px #f2a3ad, inset -3px -3px #ad4c66, 0 4px var(--ink);
+      overflow: hidden;
+    }
+    .rotation-disc .key {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      box-shadow: none;
+      color: #fff1ca;
+    }
+    .rotation-disc .key-up { clip-path: polygon(0 0, 100% 0, 50% 50%); padding-bottom: 76px; }
+    .rotation-disc .key-left { clip-path: polygon(0 0, 50% 50%, 0 100%); padding-right: 76px; }
+    .rotation-disc .key-right { clip-path: polygon(100% 0, 100% 100%, 50% 50%); padding-left: 76px; }
+    .rotation-disc .key-down { clip-path: polygon(0 100%, 50% 50%, 100% 100%); padding-top: 76px; }
+    .rotation-disc .key:hover { background: #e28393; }
+    .rotation-disc .key:focus-visible { outline: 0; background: #f4d34b; color: var(--ink); }
+    .rotation-disc .key.is-pressed, .rotation-disc .key:active {
+      transform: none;
+      background: #9b425d;
+      box-shadow: inset 0 4px #783c50;
+    }
+    .key-center {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 30px;
+      height: 30px;
+      border: 3px solid #ad4c66;
+      border-radius: 50%;
+      background: #e28393;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .machine-footer { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 22px; }
+    .edition { font-size: 15px; line-height: 1.1; font-weight: 900; }
+    .speaker {
+      display: block;
+      width: 64px;
+      height: 28px;
+      background: repeating-linear-gradient(to bottom, var(--shell-shadow) 0 4px, transparent 4px 8px);
+    }
+
+    @keyframes cabinet-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 370px), (max-height: 760px) {
+      :root { --cell: 6px; }
+      body { padding: 24px 16px 40px; }
+      .wrap { width: 292px; padding: 14px 16px 18px; gap: 14px; }
+      .screen-frame { gap: 8px; padding: 8px; }
+      .rotation-disc { width: 124px; height: 124px; flex-basis: 124px; }
+      .machine-footer { margin-top: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wrap { animation: none; }
+    }
   </style>
 
 
@@ -188,25 +459,25 @@
 
     document.addEventListener('keydown', (e) => {
       //平移方向
-      if (e.key === 'a') {
+      if (e.key === 'ArrowLeft') {
         d = 'left'
       }
       //按右键
-      if (e.key === 'd') {
+      if (e.key === 'ArrowRight') {
         d = 'right'
       }
 
       //旋转方向
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'a') {
         r = 'left'
       }
-      if (e.key === 'ArrowRight') {
+      if (e.key === 'd') {
         r = 'right'
       }
-      if (e.key === 'ArrowUp') {
+      if (e.key === 'w') {
         r = 'up'
       }
-      if (e.key === 'ArrowDown') {
+      if (e.key === 's') {
         r = 'down'
       }
     })
@@ -459,9 +730,8 @@
     }
     //判断处理消除
     function eJudge() {
-      let linesCleared = 0
-
       //从底部向上检查每一行
+      let linesCleared = 0
       for (let y = 49; y >= 0; y--) {
         //如果这一行每个元素都为一
         if (tArr[y].every((value) => value === 1)) {
@@ -542,6 +812,49 @@
       clearInterval(timer)
       death.innerHTML = '游戏结束'
     }
+
+
+    // ??????????????????????????
+    const cabinetKeys = [...document.querySelectorAll('[data-game-key]')]
+    const keyToButton = new Map(cabinetKeys.map((button) => [button.dataset.gameKey.toLowerCase(), button]))
+    function setGameKey(key, pressed) {
+      const normalizedKey = key.toLowerCase()
+      const button = keyToButton.get(normalizedKey)
+      if (button) button.classList.toggle('is-pressed', pressed)
+      if (!pressed) return
+      if (normalizedKey === 'arrowleft') d = 'left'
+      if (normalizedKey === 'arrowright') d = 'right'
+      if (normalizedKey === 'a') r = 'left'
+      if (normalizedKey === 'd') r = 'right'
+      if (normalizedKey === 'w') r = 'up'
+      if (normalizedKey === 's') r = 'down'
+    }
+    document.addEventListener('keydown', (event) => { if (keyToButton.has(event.key.toLowerCase())) { event.preventDefault(); setGameKey(event.key, true) } })
+    document.addEventListener('keyup', (event) => setGameKey(event.key, false))
+    cabinetKeys.forEach((button) => {
+      const key = button.dataset.gameKey
+      button.addEventListener('pointerdown', (event) => {
+        event.preventDefault()
+        button.setPointerCapture(event.pointerId)
+        button.focus({ preventScroll: true })
+        setGameKey(key, true)
+      })
+      const release = () => setGameKey(key, false)
+      button.addEventListener('pointerup', release)
+      button.addEventListener('pointercancel', release)
+      button.addEventListener('lostpointercapture', release)
+      button.addEventListener('contextmenu', (event) => event.preventDefault())
+      button.addEventListener('click', (event) => {
+        if (event.detail !== 0) return
+        setGameKey(key, true)
+        window.setTimeout(release, 120)
+      })
+    })
+    window.addEventListener('blur', () => {
+      cabinetKeys.forEach((button) => setGameKey(button.dataset.gameKey, false))
+      d = ''
+      r = ''
+    })
   </script>
 </body>
 
